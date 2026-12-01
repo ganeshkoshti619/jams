@@ -17,6 +17,7 @@ function App() {
                     <Route path="dashboard" element={<Dashboard />} />
                     <Route path="departments" element={<DepartmentList />} />
                     <Route path="departments/new" element={<DepartmentForm />} />
+                    <Route path="/departments/edit/:encodedId" element={<DepartmentForm />} />
                 </Route>
 
             </Routes>

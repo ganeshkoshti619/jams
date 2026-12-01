@@ -1,15 +1,43 @@
 
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { createDepartment } from '../../services/departmentService'
+import { useState, useEffect } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import {
+    createDepartment,
+    getDepartmentById,
+    updateDepartment
+} from '../../services/departmentService'
 
 function DepartmentForm() {
     const navigate = useNavigate()
+    const { encodedId } = useParams()
+
+    const isEditMode = Boolean(encodedId)
 
     const [departmentName, setDepartmentName] = useState('')
     const [description, setDescription] = useState('')
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
+
+    const loadDepartment = async () => {
+        try {
+            setLoading(true)
+
+            const department = await getDepartmentById(encodedId)
+
+            setDepartmentName(department.departmentName)
+            setDescription(department.description || '')
+        } catch (error) {
+            setError(error.message)
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    useEffect(() => {
+        if (isEditMode) {
+            loadDepartment()
+        }
+    }, [encodedId])
 
     const handleSubmit = async (event) => {
         event.preventDefault()
@@ -18,10 +46,16 @@ function DepartmentForm() {
             setLoading(true)
             setError('')
 
-            await createDepartment({
+            const department = {
                 departmentName,
                 description
-            })
+            }
+
+            if (isEditMode) {
+                await updateDepartment(encodedId, department)
+            } else {
+                await createDepartment(department)
+            }
 
             navigate('/departments')
         } catch (error) {
@@ -36,8 +70,12 @@ function DepartmentForm() {
 
             <div className="page-header">
                 <div>
-                    <h1>Add Department</h1>
-                    <p>Create a new department for your company.</p>
+                    <h1>{isEditMode ? 'Edit Department' : 'Add Department'}</h1>
+                    <p>
+                        {isEditMode
+                            ? 'Update department information.'
+                            : 'Create a new department for your company.'}
+                    </p>
                 </div>
             </div>
 
@@ -48,6 +86,7 @@ function DepartmentForm() {
                         <label htmlFor="departmentName">
                             Department Name <span className="required">*</span>
                         </label>
+
                         <input
                             type="text"
                             id="departmentName"
@@ -62,6 +101,7 @@ function DepartmentForm() {
                         <label htmlFor="description">
                             Department Description
                         </label>
+
                         <textarea
                             id="description"
                             placeholder="Enter a brief description of this department..."
@@ -88,7 +128,11 @@ function DepartmentForm() {
                             className="btn-primary"
                             disabled={loading}
                         >
-                            {loading ? 'Saving...' : 'Save Department'}
+                            {loading
+                                ? 'Processing...'
+                                : isEditMode
+                                    ? 'Update Department'
+                                    : 'Save Department'}
                         </button>
                     </div>
 

@@ -1,8 +1,34 @@
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { getAllDepartments } from '../../services/departmentService'
+import { Pencil, Trash2 } from 'lucide-react'
+import { getAllDepartments, deleteDepartment } from '../../services/departmentService'
 function DepartmentList() {
     const navigate = useNavigate()
+
+    const handleDelete = async (encodedId) => {
+        const confirmed = window.confirm(
+            'Are you sure you want to delete this department?'
+        )
+
+        if (!confirmed) return
+
+        try {
+            await deleteDepartment(encodedId)
+
+            setDepartments((previousDepartments) =>
+                previousDepartments.filter(
+                    (department) => department.encodedId !== encodedId
+                )
+            )
+        } catch (error) {
+            console.error(error)
+            alert('Failed to delete department.')
+        }
+    }
+
+    const handleEdit = (encodedId) => {
+        navigate(`/departments/edit/${encodedId}`)
+    }
 
     const [departments, setDepartments] = useState([])
 
@@ -35,6 +61,7 @@ function DepartmentList() {
                             <th>Department Name</th>
                             <th>Description</th>
                             <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -46,6 +73,27 @@ function DepartmentList() {
                                     <td>{department.departmentName}</td>
                                     <td>{department.description || ''}</td>
                                     <td>{department.isActive ? 'Active' : 'Inactive'}</td>
+                                    <td>
+                                        <div className="action-buttons">
+                                            <button
+                                                type="button"
+                                                className="btn-action btn-edit"
+                                                title="Edit Department"
+                                                onClick={() => handleEdit(department.encodedId)}
+                                            >
+                                                <Pencil size={16} />
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                className="btn-action btn-delete"
+                                                title="Delete Department"
+                                                onClick={() => handleDelete(department.encodedId)}
+                                            >
+                                                <Trash2 size={16} />
+                                            </button>
+                                        </div>
+                                    </td>
                                 </tr>
                             ))
                         ) : (
