@@ -1,17 +1,19 @@
-import BASE_API_URL from './api'
+
+import BASE_API_URL, { apiFetch } from './api'
 
 export const getAllDepartments = async () => {
-    const response = await fetch(`${BASE_API_URL}/api/departments`)
+    const response = await apiFetch(`${BASE_API_URL}/api/departments`)
 
     if (!response.ok) {
         throw new Error('Failed to fetch departments')
     }
 
-    return await response.json()
+    return response.json()
 }
 
+// Create department
 export const createDepartment = async (departmentData) => {
-    const response = await fetch(`${BASE_API_URL}/api/departments`, {
+    const response = await apiFetch(`${BASE_API_URL}/api/departments`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -23,12 +25,12 @@ export const createDepartment = async (departmentData) => {
         throw new Error('Failed to create department')
     }
 
-    return await response.json()
+    return response.json()
 }
 
 // Get department by encoded ID
 export const getDepartmentById = async (encodedId) => {
-    const response = await fetch(
+    const response = await apiFetch(
         `${BASE_API_URL}/api/departments/${encodedId}`
     )
 
@@ -36,20 +38,19 @@ export const getDepartmentById = async (encodedId) => {
         throw new Error('Failed to fetch department')
     }
 
-    return await response.json()
+    return response.json()
 }
-
 
 // Update department
 export const updateDepartment = async (encodedId, department) => {
-    const response = await fetch(
+    const response = await apiFetch(
         `${BASE_API_URL}/api/departments/${encodedId}`,
         {
             method: 'PUT',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
             },
-            body: JSON.stringify(department)
+            body: JSON.stringify(department),
         }
     )
 
@@ -57,15 +58,15 @@ export const updateDepartment = async (encodedId, department) => {
         throw new Error('Failed to update department')
     }
 
-    return await response.json()
+    return response.json()
 }
 
 // Delete department
 export const deleteDepartment = async (encodedId) => {
-    const response = await fetch(
+    const response = await apiFetch(
         `${BASE_API_URL}/api/departments/${encodedId}`,
         {
-            method: 'DELETE'
+            method: 'DELETE',
         }
     )
 
