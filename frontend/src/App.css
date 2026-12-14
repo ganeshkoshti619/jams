@@ -223,7 +223,7 @@
 /* Department Form */
 
 .form-container {
-    max-width: 750px;
+    max-width: 930px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
@@ -254,8 +254,10 @@
 }
 
 .form-group input,
-.form-group textarea {
-    width: 100%;
+.form-group textarea,
+.form-group select {
+    width: 30%;
+    margin: 10px;
     box-sizing: border-box;
     padding: 12px 14px;
     border: 1px solid #cbd5e1;
@@ -289,7 +291,6 @@
     justify-content: flex-end;
     gap: 12px;
     padding-top: 20px;
-    border-top: 1px solid #e2e8f0;
 }
 
 .btn-secondary {

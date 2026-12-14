@@ -7,6 +7,8 @@ import DepartmentList from './views/departments/DepartmentList'
 import DepartmentForm from './views/departments/DepartmentForm'
 import Login from './views/auth/Login'
 import ProtectedRoute from './components/ProtectedRoute'
+import AdminList from './views/admin/AdminList';
+import AdminForm from './views/admin/AdminForm';
 
 import './App.css'
 
@@ -28,6 +30,9 @@ function App() {
                         <Route path="departments" element={<DepartmentList />} />
                         <Route path="departments/new" element={<DepartmentForm />} />
                         <Route path="departments/edit/:encodedId" element={<DepartmentForm />} />
+                        <Route path="users" element={<AdminList />} />
+                        <Route path="users/new" element={<AdminForm />} />
+                        <Route path="users/:encodedId/edit" element={<AdminForm />} />
 
                     </Route>
                 </Route>

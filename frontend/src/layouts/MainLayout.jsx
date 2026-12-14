@@ -29,7 +29,7 @@ function MainLayout() {
                 <nav>
                     <NavLink to="/dashboard">Dashboard</NavLink>
                     <NavLink to="/departments">Departments</NavLink>
-                    <NavLink to="/employees">Employees</NavLink>
+                    <NavLink to="/users">Employees</NavLink>
                     <NavLink to="/job-openings">Job Openings</NavLink>
                     <NavLink to="/candidates">Candidates</NavLink>
                     <NavLink to="/applications">Applications</NavLink>
